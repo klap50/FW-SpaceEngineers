@@ -1,16 +1,29 @@
 # FW-SpaceEngineers
 
-Suite de scripts C# para Programmable Blocks de Space Engineers 1 y herramientas de diagnóstico. Proyecto FWCorp.
+**Asistencia de vuelo y acople para naves mineras en Space Engineers 1.** FW-SpaceEngineers reúne scripts C# para bloques programables que ayudan a vigilar el trayecto, acercar la minera a un puerto y registrar lo que pasó durante la maniobra.
 
-## Componentes actuales
+Si ya usás **PAM (Path Auto Miner)** para tus recorridos de minería, podés sumar FW-NSS para supervisar el vuelo y probar el acople asistido. En la configuración minera, **FW-NSS corre en la nave y FW-DDS en la base o nave nodriza**. FW-DDS transmite por IGC la posición y orientación del puerto para que FW-NSS pueda alinearse con el conector.
+
+## Qué podés automatizar
+
+- **Asistencia de navegación y anticolisión.** FW-NSS usa cámaras y sensores para vigilar la trayectoria. En modo `MONITOR` informa el estado. Con la protección activa puede intervenir y ordenar una detención ante determinadas condiciones de riesgo.
+- **Aproximación y acople asistido (docking).** FW-NSS usa la referencia del puerto para orientar la nave y controlar el acercamiento. La versión `2.2.6-alpha1` agrega una prealineación experimental para iniciar la aproximación desde un desplazamiento lateral.
+- **Integración con PAM.** La suite incluye una transferencia experimental de control para el acople. Para probar la prealineación de esta alpha, iniciá el acople manualmente y mantené PAM y `PAMDOCK` apagados.
+- **Diagnóstico de vuelo.** El Flight Recorder registra muestras y eventos. Con `fwlogs` podés extraerlos de una partida guardada para revisar la maniobra.
+
+## Módulos
 
 | Componente | Versión | Función |
 |---|---|---|
-| FW-NSS | 2.2.6-alpha1 | Anticolisión, docking dinámico, transferencia adaptativa con PAM y Flight Recorder. Candidato en QA, no estable declarado. |
-| FW-DDS | 0.2 | Difusión IGC de la pose del puerto. |
-| FW-Defense | 1.2 | Defensa / telemetría. |
-| FW-CommandOS | 2 | Panel de mando y telemetría. |
-| fwlogs | snapshot actual | Extracción de registros desde XML local o Kubernetes. |
+| [FW-NSS](scripts/FW-NSS/) | 2.2.6-alpha1 | Asistencia de vuelo, anticolisión, acople y registro a bordo. |
+| [FW-DDS](scripts/FW-DDS/) | 0.2 | Baliza de acople que publica la posición y orientación del puerto por IGC. |
+| [FW-Defense](scripts/FW-Defense/) | 1.2 | Defensa y telemetría. |
+| [FW-CommandOS](scripts/FW-CommandOS/) | 2 | Panel de mando y telemetría. |
+| [fwlogs](tools/fwlogs.py) | Snapshot actual | Extracción de registros desde XML local o Kubernetes. |
+
+**Para empezar**, leé la [guía de FW-NSS](scripts/FW-NSS/README.txt) y la de [FW-DDS](scripts/FW-DDS/README.txt). Para la primera prueba de esta alpha, elegí un puerto fijo y despejado, empezá con la minera detenida y comprobá las seis cámaras antes de iniciar el acople.
+
+> **English overview.** C# programmable block scripts for Space Engineers 1 mining ships. FW-NSS provides collision monitoring, assisted docking, experimental PAM handover and a flight recorder. FW-DDS broadcasts the docking port pose over IGC.
 
 `scripts/` es la fuente de trabajo; `archive/` contiene las versiones originales recuperadas, no un historial Git reconstruido. Los archivos C# actuales se conservaron byte por byte. Los README históricos pueden describir configuraciones anteriores. `versions.json` registra las versiones y hashes de los fuentes importados (proveniencia, no un control de cambios futuros).
 
