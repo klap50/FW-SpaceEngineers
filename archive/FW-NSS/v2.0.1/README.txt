@@ -1,0 +1,2 @@
+FW-NSS v2.0.1 - Docking Resume (experimental)
+DDS v0.2 unchanged. DOCK or RESUME starts final leg directly below 19.65m if stationary, aligned <=0.5 deg, inside distance-dependent lateral corridor (0.15m above 5m, 0.08m above 2m, otherwise 0.05m). Minimum axial distance 1.35m; existing final limit and connector verification remain. DOCK20 still requires 19-100m. Existing sensor checks, hull envelope, thrust and unload unchanged. RESUME starts a new validated maneuver, not saved-state continuation. Use ABORT before disabling PB. No in-game compilation performed.

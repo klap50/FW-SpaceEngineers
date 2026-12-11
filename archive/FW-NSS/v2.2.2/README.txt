@@ -1,0 +1,4 @@
+FW-NSS v2.2.2 — Connector Handshake Fix (experimental)
+Based on v2.2.1; DDS v0.2 unchanged. Flight controller unchanged outside final handshake.
+When Connectable: zero thrust overrides, enable dampeners, keep alignment controller until connection attempt. Wait up to 5 seconds and retry at 0.5 s intervals only while original pose/speed gates pass. Existing sensor, DDS, envelope and pilot checks remain active. If contact is lost, hold rather than advance blindly; abort on timeout. Verify actual connected port and grid before service or PAM handback. A null candidate before connection remains allowed as in v2.2.1, with post-connection identity verification.
+Test standalone DOCK with PAM OFF, PAMDOCK OFF, MONITOR, clear corridor, stationary host. Use SAFE or ABORT to stop. LOG and LIVE for diagnostics. No in-game compilation or QA performed.

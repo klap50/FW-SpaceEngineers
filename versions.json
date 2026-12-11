@@ -1,0 +1,22 @@
+{
+  "FW-CommandOS": {
+    "version": "2",
+    "source_sha256": "4ba0e133f6f98769256565f64b047a2210185194bcf20ab838f46279ea6557dd",
+    "status": "historical; no new QA"
+  },
+  "FW-DDS": {
+    "version": "0.2",
+    "source_sha256": "3ad6267f7a24857504530f524e7aababc8958dacb84418d67df143a697315b10",
+    "status": "historical; no new QA"
+  },
+  "FW-Defense": {
+    "version": "1.2",
+    "source_sha256": "09129b8679d2a9257aa275f79a3a8764cd4f396ab892793ba4dd23759f7caba6",
+    "status": "historical; no new QA"
+  },
+  "FW-NSS": {
+    "version": "2.2.6-alpha1",
+    "source_sha256": "288330ef5b7db9532d7b1f7ef1181a00273d706caeebf596b07befacb44ff458",
+    "status": "experimental manual prealignment"
+  }
+}

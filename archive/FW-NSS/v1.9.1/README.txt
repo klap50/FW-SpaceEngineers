@@ -1,0 +1,1 @@
+Experimental gyro sign fix. Abort previous maneuver before replacing. PAM off, stationary mothership, clear corridor, DOCK20 from 40-60m. Angular error should decrease; abort if not. No automatic connection. Not compiled or tested in game.
