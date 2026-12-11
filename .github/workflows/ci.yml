@@ -1,0 +1,22 @@
+name: Validate and package
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -v
+      - run: python tools/package.py
+      - run: for f in dist/*.zip; do unzip -t "$f"; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FW-SpaceEngineers-packages
+          path: dist/*.zip
